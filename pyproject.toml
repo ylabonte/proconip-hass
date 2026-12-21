@@ -36,6 +36,11 @@ test = [
     # 0.13.x automatically; the <0.14 ceiling keeps us on the current line,
     # since a future 0.14.x may require an even newer HA/Python than we target.
     "pytest-homeassistant-custom-component>=0.13.356,<0.14",
+    # habluetooth isn't pinned by Home Assistant's core requirements, so pip
+    # picks the latest. 10.0 removed `habluetooth.util.recover_adapter`, which
+    # the HA test plugin's autouse `mock_bluetooth_adapters` fixture still
+    # patches -> every test errors at setup. Drop once the plugin catches up.
+    "habluetooth<10",
     "aioresponses",
     "pytest-freezer",
     # Keep this in lockstep with custom_components/.../manifest.json so CI
