@@ -40,7 +40,7 @@ test = [
     # picks the latest. 10.0 removed `habluetooth.util.recover_adapter`, which
     # the HA test plugin's autouse `mock_bluetooth_adapters` fixture still
     # patches -> every test errors at setup. Drop once the plugin catches up.
-    "habluetooth<10",
+    "habluetooth<11",
     "aioresponses",
     "pytest-freezer",
     # Keep this in lockstep with custom_components/.../manifest.json so CI
